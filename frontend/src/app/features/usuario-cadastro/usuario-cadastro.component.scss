@@ -1,0 +1,22 @@
+.bg-cadastro{
+  background-color: #cc0000;
+  background-image: url('/assets/images/login-app-1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bg-cadastro::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(204, 0, 0, 0.8) 0%,
+    rgba(204, 0, 0, 0.6) 50%,
+    rgba(153, 0, 0, 0.8) 100%
+  );
+}

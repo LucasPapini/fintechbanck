@@ -1,0 +1,45 @@
+.ul_config {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+
+  .dropdown {
+    cursor: pointer;
+    border: none;
+    position: relative;
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: #f9f9f9;
+      border-radius: .375rem;
+      min-width: 200px;
+      box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+      right: 0;
+      z-index: 1000;
+
+      a {
+        color: black;
+        padding: 12px 16px;
+        border-radius: .375rem;
+        text-decoration: none;
+        display: block;
+
+        &:hover {
+          background-color: #f1f1f1;
+        }
+      }
+    }
+
+    &:hover .dropdown-content {
+      display: block;
+    }
+
+    &:hover .dropbtn {
+      background-color: #3e8e41; /* se houver botão */
+    }
+  }
+}

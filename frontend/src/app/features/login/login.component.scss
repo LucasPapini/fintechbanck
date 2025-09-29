@@ -1,0 +1,67 @@
+.bg-login{
+  background-color: #cc0000;
+  background-image: url('../../../assets/images/login-app-1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.bg-login::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(204, 0, 0, 0.8) 0%,
+    rgba(204, 0, 0, 0.6) 50%,
+    rgba(153, 0, 0, 0.8) 100%
+  );
+}
+
+.btn-login{
+  background-color: transparent;
+  border: 1px solid #cc0000;
+  cursor: pointer;
+  padding: 8px 16px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #cc0000;
+  border-radius: 6px;
+  opacity: 0.6;
+  transition: 0.3s;
+
+  &:hover{
+    opacity: 1;
+    background-color: #cc0000;
+    color: white;
+  }
+}
+
+.loader {
+    border: 10px solid #f3f3f3;
+    border-radius: 50%;
+    border-top: 10px solid #cc0000;
+    width: 60px;
+    height: 60px;
+    animation: spin 2slinear infinite;
+  -webkit-animation: spin 2s linear infinite; /* Safari */
+}
+
+.loading{
+  h2{
+    font-size: 20px;
+  }
+}
+
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

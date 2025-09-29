@@ -1,0 +1,25 @@
+.config_sidbar{
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  .nav-link{
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0;
+    p{
+      margin: 0;
+    }
+    color: #1f2937;
+  }
+.nav-link.disabled {
+  pointer-events: none;
+  cursor:not-allowed;
+  color: #495057fc;
+  opacity: 0.6;
+}
+}
+
+.sidebar {
+  min-height: 100vh;
+}

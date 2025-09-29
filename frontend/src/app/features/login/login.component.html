@@ -1,0 +1,75 @@
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+    <div class="col-md-6 bg-login h-100 position-relative d-sm-none d-md-block">
+      <div class="content-overlay">
+        <div class="d-flex justify-content-center align-items-center h-100">
+          <h1 class="text-white text-center p-2">
+            Acompanhe suas finanças <br /> de um jeito <strong> Simples </strong> e <strong>
+              Seguro</strong>.
+          </h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-12 h-100">
+      <div class="d-flex justify-content-center align-items-center h-100">
+        <div *ngIf="!loading" class="d-flex flex-column p-5 w-100 ">
+
+          <div class="d-flex flex-column mb-md-4 mb-3">
+            <h2>Área de Acesso</h2>
+            <span class="fw-lighter">Informe seus dados para acessar sua conta</span>
+          </div>
+
+          <!-- Mensagem de erro -->
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <!-- Campo Email -->
+            <div class="mb-3">
+              <label for="username" class="form-label">Usuário</label>
+              <input type="text" class="form-control" id="username" formControlName="username"
+                [class.is-invalid]="username?.invalid && username?.touched" placeholder="Digite o nome de usuário">
+              <div *ngIf="username?.invalid && username?.touched" class="invalid-feedback">
+                <span *ngIf="username?.errors?.['required']">Usuário é obrigatório</span>
+                <span *ngIf="username?.errors?.['minlength']">Usuário deve ter no mínimo 3 caracteres</span>
+              </div>
+            </div>
+
+            <!-- Campo Senha -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Senha</label>
+              <input type="password" class="form-control" id="password" formControlName="password"
+                [class.is-invalid]="password?.invalid && password?.touched" placeholder="******">
+              <div *ngIf="password?.invalid && password?.touched" class="invalid-feedback">
+                <span *ngIf="password?.errors?.['required']">Senha é obrigatória</span>
+                <span *ngIf="password?.errors?.['minlength']">Senha deve ter no mínimo 6 caracteres</span>
+              </div>
+            </div>
+
+            <!-- Botão Submit -->
+            <button type="submit" style="cursor: pointer;" class=" btn-login w-100"
+              [disabled]="loginForm.invalid || loading">
+              <span *ngIf="!loading">Entrar</span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                Entrando...
+              </span>
+            </button>
+          </form>
+
+          <p class="fw-lighter mt-3">
+            Não tem conta?
+            <a class="fw-lighter" routerLink="/usuario-cadastro">Cadastre-se</a>
+          </p>
+        </div>
+        <div *ngIf="loading"
+          class="d-flex flex-column p-5 w-100 gap-2 justify-content-center align-items-center loading">
+          <div class="loader"></div>
+          <h2 class="fw-lighter">Carregando...</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

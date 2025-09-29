@@ -1,0 +1,100 @@
+<div class="container-fluid vh-100">
+  <div class="row h-100">
+    <div class="col-md-6 bg-cadastro h-100 position-relative d-sm-none d-md-block">
+      <div class="content-overlay">
+        <div class="d-flex justify-content-center align-items-center h-100">
+          <h1 class="text-white text-center p-2">
+            Acompanhe suas finanças <br /> de um jeito <strong> Simples </strong> e <strong>
+              Seguro</strong>.
+          </h1>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-12 h-100">
+      <div class="d-flex justify-content-center align-items-center h-100">
+        <div *ngIf="!loading" class="d-flex flex-column p-5 w-100 ">
+
+          <div class="d-flex flex-column mb-md-4 mb-3">
+            <h2>Crie sua conta</h2>
+            <span class="fw-lighter">Preencha os campos abaixo para criar sua conta</span>
+          </div>
+
+          <!-- Mensagem de erro -->
+          <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+            {{ errorMessage }}
+          </div>
+
+          <form [formGroup]="cadastroForm" (ngSubmit)="onSubmit()">
+            <!-- Campo FUllname -->
+            <div class="mb-3">
+              <label for="fullname">Nome completo</label>
+              <input type="text" class="form-control" id="fullname" formControlName="fullname"
+                [class.is-invalid]="fullname?.invalid && fullname?.touched"
+                placeholder="Digite o seu nome e sobrenome" />
+              <div *ngIf="fullname?.invalid && fullname?.touched" class="invalid-feedback">
+                <span *ngIf="fullname?.errors?.['required']">Nome completo* é obrigatório</span>
+                <span *ngIf="fullname?.errors?.['minlength']">Usuário deve ter no mínimo 6 caracteres</span>
+              </div>
+            </div>
+
+            <!-- Campo Documento -->
+            <div class="mb-3">
+              <label for="document">CPF</label>
+              <input type="text" class="form-control" id="document" formControlName="document"
+                [class.is-invalid]="document?.invalid && document?.touched" placeholder="Informe os digitos do seu CPF*"
+                inputmode="numeric" mask="000.000.000-00" />
+              <div *ngIf="document?.invalid && document?.touched" class="invalid-feedback">
+                <span *ngIf="document?.errors?.['required']">CPF é obrigatório</span>
+                <span *ngIf="document?.errors?.['cpfInvalido']">CPF inválido</span>
+              </div>
+            </div>
+
+
+            <!-- Campo Login -->
+            <div class="mb-3">
+              <label for="login">Login</label>
+              <input type="text" class="form-control" id="login" formControlName="login"
+                [class.is-invalid]="login?.invalid && login?.touched" placeholder="Crie seu identificador de acesso" />
+              <div *ngIf="login?.invalid && login?.touched" class="invalid-feedback">
+                <span *ngIf="login?.errors?.['required']">Nome completo* é obrigatório</span>
+                <span *ngIf="login?.errors?.['minlength']">Usuário deve ter no mínimo 6 caracteres</span>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="password">Senha</label>
+              <input type="password" class="form-control" id="password" formControlName="password"
+                [class.is-invalid]="password?.invalid && password?.touched" placeholder="Crie sua senha de acesso" />
+              <div *ngIf="password?.invalid && password?.touched" class="invalid-feedback">
+                <span *ngIf="password?.errors?.['required']">Senha é obrigatória</span>
+                <span *ngIf="password?.errors?.['minlength']">Mínimo de 6 caracteres</span>
+              </div>
+            </div>
+
+            <!-- Botão Submit -->
+            <button type="submit" style="cursor: pointer;" class="bt-primary-red w-100"
+              [disabled]="cadastroForm.invalid || loading">
+              <span *ngIf="!loading">Cadastrar</span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                Cadastrando...
+              </span>
+            </button>
+          </form>
+
+          <p class="fw-lighter mt-3">
+            Tem uma conta? Faça o
+            <a class="fw-lighter" routerLink="/login">Login</a>
+          </p>
+
+          <div *ngIf="loading"
+            class="d-flex flex-column p-5 w-100 gap-2 justify-content-center align-items-center loading">
+            <div class="loader"></div>
+            <h2 class="fw-lighter">Cadastrando...</h2>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

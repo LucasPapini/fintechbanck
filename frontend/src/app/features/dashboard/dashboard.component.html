@@ -1,0 +1,156 @@
+<div class="container-fluid">
+  <div class="row">
+    <!-- Title da página Home-->
+    <div class="col-md-12">
+      <h2 class="ft-s-24">Olá, {{user?.fullName }}</h2>
+      <span class="ft-s-16">Gerencie suas finanças de forma inteligente</span>
+    </div>
+
+    <!-- Card Saldo total-->
+    <div class="col-md-12 mt-md-4 mb-md-4">
+      <div class="d-flex flex-column bg-white border p-3 rounded">
+        <!-- Cabeçãlho-->
+        <div class="d-flex justify-content-between w-100">
+          <h4 class="ft-s-18">Saldo Total</h4>
+          <span *ngIf="user" class=" p-2 rounded" [ngClass]="{'bg-gray': user.saldo >= 0, 'bg-red': user.saldo < 0}">
+            <p class="text ft-s-12 m-0">
+              {{ user.saldo >= 0 ? 'Saldo positivo' : 'Saldo negativo' }}
+            </p>
+          </span>
+        </div>
+
+        <!-- Body -->
+        <div class="d-flex flex-column">
+          <h2 class="ft-s-30">{{ formatValue(user?.saldo) }}</h2>
+          <span class="ft-s-12">Saldo atualizado em {{ getCurrentDateTime() }}</span>
+        </div>
+      </div>
+    </div>
+  </div> <!-- Fim row -->
+
+  <div class="row">
+    <!-- Ações Rápidas -->
+    <div class="col-md-12">
+      <h2 class="ft-s-18 mb-md-4">Ações Rápidas</h2>
+    </div>
+
+    <!-- Grid Card ações rápidas -->
+    <div class="col-md-4 col-12">
+      <button type="button"
+        class="w-100 d-flex border rounded  p-4 flex-column justify-content-center align-items-center card-action"
+        data-bs-toggle="modal" data-bs-target="#depositar">
+        <div class="mb-2 d-flex justify-content-center bg-primary-gray rounded-circle"
+          style="cursor: pointer; width: 50px; height: 50px; display: flex; align-items: center;">
+          <fa-icon [icon]="'arrow-up'" style="font-size: 1rem;"></fa-icon>
+        </div>
+        <p class="mb-0 ft-s-16">Depositar</p>
+        <span class="ft-s-12">Adicionar dinheiro a sua conta</span>
+      </button>
+    </div>
+
+    <div class="col-md-4 col-12">
+      <button type="button" disabled
+        class="w-100 d-flex border rounded  p-4 flex-column justify-content-center align-items-center card-action">
+        <div class="mb-2 d-flex justify-content-center bg-primary-gray rounded-circle"
+          style="cursor: pointer; width: 50px; height: 50px; display: flex; align-items: center;">
+          <fa-icon [icon]="'file-invoice'" style="font-size: 1rem;"></fa-icon>
+        </div>
+        <p class="mb-0 ft-s-16">Pagar Conta</p>
+        <span class="ft-s-12">Quitar faturas</span>
+      </button>
+    </div>
+
+    <div class="col-md-4 col-12">
+      <button type="button" disabled
+        class="w-100 d-flex border rounded  p-4 flex-column justify-content-center align-items-center card-action">
+        <div class="mb-2 d-flex justify-content-center bg-primary-gray rounded-circle"
+          style="cursor: pointer; width: 50px; height: 50px; display: flex; align-items: center;">
+          <fa-icon [icon]="'chart-bar'" style="font-size: 1rem;"></fa-icon>
+        </div>
+        <p class="mb-0 ft-s-16">Extratos</p>
+        <span class="ft-s-12">visualizar extrato</span>
+      </button>
+    </div>
+  </div><!-- Fim Buttons Actions Quick / -->
+
+  <div class="row">
+    <!-- Card Alerta -->
+    <div class="col-12 col-md-6 mt-md-4 mb-md-4">
+      <div class="w-100 d-flex flex-column border rounded align-items-start gap-1 p-4">
+        <!-- Cabeçãlho-->
+        <div class="d-flex justify-content-center align-items-center gap-1">
+          <div class="mb-2  bg-primary-gray rounded-circle"
+            style="cursor: pointer; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center;">
+            <fa-icon [icon]="'exclamation-triangle'" style="font-size: 1rem;"></fa-icon>
+          </div>
+          <p class="mb-0 ft-s-16">Regras de Cobrança</p>
+        </div>
+
+        <!-- Body -->
+        <div class="bg-primary-gray p-2 rounded d-flex justify-content-center align-items-center">
+          <p class="m-0">Se o saldo estiver negativo, será aplicado juro de 1,02% no próximo depósito.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista das ultimas transações -->
+    <div class="col-12 col-md-6 mt-md-4 mb-md-4">
+      <div class="w-100 d-flex flex-column border rounded align-items-start gap-1 p-4">
+        <p class="mb-0 ft-s-16">Histórico de Transações</p>
+        <div class="mt-3" *ngIf="!loadingTransactions && transactions.length === 0">
+          <p class="ft-s-12">Nenhuma transação encontrada</p>
+        </div>
+        <table class="table table-bordered mt-4" *ngIf="transactions.length > 0">
+          <thead>
+            <tr>
+              <th scope="col">Tipo</th>
+              <th scope="col">Valor</th>
+              <th scope="col">Data</th>
+            </tr>
+          </thead>
+          <tbody>
+            <div *ngIf="loadingTransactions">Carregando...</div>
+            <tr *ngFor="let t of transactions">
+              <td>{{ t.tipoTransacao }}</td>
+              <td>{{ formatValue(t.valor) }}</td>
+              <td>{{ t.data | date:'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="modal fade" id="depositar" tabindex="-1" aria-labelledby="depositar" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <form [formGroup]="depositoForm" (ngSubmit)="onSubmit()">
+              <div class="mb-3">
+                <label for="deposit" class="mb-1">Valor a ser depositado</label>
+                <input type="text" class="form-control" id="deposit" inputmode="numeric" mask="separator.2"
+                  thousandSeparator="." decimalMarker="," formControlName="deposit"
+                  [class.is-invalid]="deposit?.invalid && deposit?.touched" />
+              </div>
+              <div *ngIf="deposit?.invalid && deposit?.touched" class="invalid-feedback">
+                <span *ngIf="deposit?.errors?.['required']">Valor é obrigatório</span>
+                <span *ngIf="deposit?.errors?.['min']">O valor mínimo para depósito é R$ 0,01</span>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-outline-primary btn-sm"
+                  [disabled]="loading || depositoForm.invalid">
+                  <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                  {{ loading ? 'Processando...' : 'Depositar' }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div> <!-- / Modal-->
+  </div>
+</div>

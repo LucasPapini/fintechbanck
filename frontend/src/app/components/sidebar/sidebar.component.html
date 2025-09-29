@@ -1,0 +1,30 @@
+<div class="d-flex flex-column flex-shrink-0 bg-white w-100 sidebar">
+  <ul class="nav flex-column config_sidbar">
+    <li class="nav-item">
+      <a class="nav-link" aria-current="page" [routerLink]="['/dashboard']">
+        <fa-icon [icon]="'home'" style="font-size: 1rem;"></fa-icon>
+        <p>Home</p>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-current="page">
+        <fa-icon [icon]="'credit-card'" style="font-size: 1rem;"></fa-icon>
+        <p>Cartões</p>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link" aria-current="page" href="#">
+        <fa-icon [icon]="'exchange-alt'" style="font-size: 1rem;"></fa-icon>
+        <p>Transferências</p>
+      </a>
+
+    <li class="nav-item">
+      <a class="nav-link disabled" aria-current="page" href="#">
+        <fa-icon [icon]="'file-invoice'" style="font-size: 1rem;"></fa-icon>
+        <p>Faturas</p>
+      </a>
+    </li>
+  </ul>
+</div>

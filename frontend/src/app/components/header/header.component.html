@@ -1,0 +1,30 @@
+<div class="navbar navbar-expand-lg navbar-light bg-primary-red text-white border-bottom sticky-top">
+  <div class="container-fluid">
+    <div class="d-flex w-100 justify-content-between px-3 align-items-center">
+
+      <!-- LOGO -->
+      <a class="navbar-brand text-white" [routerLink]="['/dashboard']">Fintech Bank</a>
+      <!-- Users Info-->
+      <div class="d-flex align-items-center">
+        <ul class="ul_config">
+          <li class="dropdown">
+            <fa-icon [icon]="'comments'" style="font-size: 1rem;"></fa-icon>
+            <div class="dropdown-content p-3">
+              <span class="text-dark ft-s-12">Nenhuma mensagem!</span>
+            </div>
+          </li>
+          <li class="dropdown">
+            <div class="d-flex align-items-center justify-content-center rounded-circle  bg-white"
+              style="width: 40px; height: 40px;">
+              <span class="text-dark ft-s-12" *ngIf="user">{{ getInitials(user?.fullName) }}</span>
+            </div>
+            <div class="dropdown-content">
+              <!-- <a [routerLink]="['/usuario-cadastro']">Editar Perfil</a> -->
+              <a (click)="logout()">Sair</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
